@@ -3,7 +3,7 @@ const out = document.getElementById("out");
 const wInput = document.getElementById("workerUrl");
 const healthBadge = document.getElementById("healthBadge");
 
-const DEFAULT_WORKER = ""; // İstersen buraya kendi https://....workers.dev adresini yaz
+const DEFAULT_WORKER = ""; // İstersen https://....workers.dev adresini yaz
 wInput.value = localStorage.getItem("bp_worker") || DEFAULT_WORKER;
 
 wInput.addEventListener("change", () => {
@@ -56,4 +56,142 @@ async function checkHealth() {
     out.textContent = e.message;
   }
 }
+
+async function fetchYT() {
+  const box = document.getElementById("ytPreview");
+  box.innerHTML = "";
+  try {
+    const val = document.getElementById("ytHandle").value.trim();
+    if (!val) {
+      out.textContent = "YouTube @handle, UC... ID veya kanal linki gir.";
+      return;
+    }
+    const clean = val
+      .replace(/^https?:\/\/(www\.)?youtube\.com\//, "")
+      .replace(/^channel\//, "")
+      .split("?")[0]
+      .split("/")[0];
+    const q = clean.startsWith("UC")
+      ? `id=${encodeURIComponent(clean)}`
+      : `handle=${encodeURIComponent(clean)}`;
+    const data = await safeFetch(`${getBase()}/api/youtube/channel?${q}`);
+    if (data && data.channel) {
+      const c = data.channel;
+      const subs = c.hiddenSubscribers ? "Gizli" : Number(c.subscribers || 0).toLocaleString("tr-TR");
+      const views = Number(c.views || 0).toLocaleString("tr-TR");
+      const vids = Number(c.videos || 0).toLocaleString("tr-TR");
+      box.innerHTML = `
+        <div class="preview">
+          ${c.thumbnail ? `<img src="${c.thumbnail}" alt="Kanal" />` : ""}
+          <div>
+            <strong>${c.title}</strong>
+            <div class="stats">
+              <span>Abone: <b>${subs}</b></span>
+              <span>İzlenme: <b>${views}</b></span>
+              <span>Video: <b>${vids}</b></span>
+            </div>
+          </div>
+        </div>`;
+    }
+  } catch (e) {
+    out.textContent = "YouTube bağlantı hatası: " + e.message;
+  }
+}
+
+async function fetchSpotify() {
+  const box = document.getElementById("spPreview");
+  box.innerHTML = "";
+  try {
+    const u = document.getElementById("spUrl").value.trim();
+    if (!u) {
+      out.textContent = "Spotify linki gir.";
+      return;
+    }
+    const data = await safeFetch(`${getBase()}/api/spotify/oembed?url=${encodeURIComponent(u)}`);
+    if (data && data.track) {
+      const t = data.track;
+      box.innerHTML = `
+        <div class="preview">
+          ${t.thumbnail ? `<img src="${t.thumbnail}" alt="Spotify" />` : ""}
+          <div>
+            <strong>${t.title}</strong>
+            <div class="stats"><span>Kaynak: <b>${t.provider}</b></span></div>
+          </div>
+        </div>`;
+    }
+  } catch (e) {
+    out.textContent = "Spotify bağlantı hatası: " + e.message;
+  }
+}
+
+const STORAGE_KEY = "bp_campaigns";
+function loadCampaigns() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+function saveCampaigns(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  renderCampaigns();
+}
+function addCampaign() {
+  const name = document.getElementById("cName").value.trim();
+  if (!name) return alert("Şarkı veya video adı gir.");
+  const list = loadCampaigns();
+  list.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleDateString("tr-TR"),
+    name,
+    platform: document.getElementById("cPlatform").value,
+    budget: Number(document.getElementById("cBudget").value || 0),
+    clicks: Number(document.getElementById("cClicks").value || 0),
+    note: document.getElementById("cNote").value.trim()
+  });
+  document.getElementById("cName").value = "";
+  document.getElementById("cBudget").value = "";
+  document.getElementById("cClicks").value = "";
+  document.getElementById("cNote").value = "";
+  saveCampaigns(list);
+}
+function deleteCampaign(id) {
+  saveCampaigns(loadCampaigns().filter((item) => item.id !== id));
+}
+function clearCampaigns() {
+  if (confirm("Tüm kampanya kayıtları silinsin mi?")) saveCampaigns([]);
+}
+function renderCampaigns() {
+  const list = loadCampaigns();
+  const container = document.getElementById("campaignList");
+  const totals = document.getElementById("campaignTotals");
+  if (!container || !totals) return;
+  if (!list.length) {
+    container.innerHTML = `<p class="subtitle" style="margin-top:10px;">Henüz kayıt yok.</p>`;
+    totals.textContent = "";
+    return;
+  }
+  const totalBudget = list.reduce((s, x) => s + x.budget, 0);
+  const totalClicks = list.reduce((s, x) => s + x.clicks, 0);
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Tarih</th><th>Şarkı/Video</th><th>Platform</th><th>Bütçe</th><th>Tıklama</th><th>Not</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map(x => `
+          <tr>
+            <td>${x.date}</td>
+            <td><b>${x.name}</b></td>
+            <td>${x.platform}</td>
+            <td>${x.budget.toLocaleString("tr-TR")} TL</td>
+            <td>${x.clicks.toLocaleString("tr-TR")}</td>
+            <td>${x.note || "-"}</td>
+            <td><button class="danger" onclick="deleteCampaign(${x.id})">Sil</button></td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>`;
+  totals.textContent = `Toplam Kayıt: ${list.length} • Toplam Bütçe: ${totalBudget.toLocaleString("tr-TR")} TL • Toplam Tıklama: ${totalClicks.toLocaleString("tr-TR")}`;
+}
+renderCampaigns();
 </script>
