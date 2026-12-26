@@ -3,32 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>BoostPanel | Sosyal Medya</title>
+<title>BoostPanel | Kontrol</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
-.container{width:100%;max-width:440px;text-align:center;padding:35px 25px;background:#111;border:1px solid #292929;border-radius:22px;box-shadow:0 15px 60px #000}
-.logo{font-size:43px;font-weight:900;letter-spacing:2px}
-.logo span{color:#ef3333}
-.line{width:65px;height:4px;background:#ef3333;margin:18px auto 25px;border-radius:5px}
-h1{font-size:25px}
-p{color:#aaa;line-height:1.7;font-size:14px}
-input{width:100%;padding:15px;margin:10px 0;background:#080808;border:1px solid #333;border-radius:10px;color:white}
-button{width:100%;padding:15px;background:#e52e35;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
-button:hover{background:#bd2029}
-.small{font-size:12px;color:#777;margin-top:25px}
+  body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;padding:24px}
+  .box{max-width:720px;margin:0 auto;background:#111;border:1px solid #292929;border-radius:16px;padding:20px}
+  input,button{width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #333;background:#080808;color:#fff}
+  button{background:#e52e35;border:0;font-weight:bold;cursor:pointer}
+  pre{background:#080808;padding:12px;border-radius:8px;overflow:auto;font-size:12px;color:#9ee493}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="logo">BOOST<span>PANEL</span></div>
-  <div class="line"></div>
-  <h1>Sosyal Medya Büyüme Merkezi</h1>
-  <p>YouTube ve Spotify hesaplarını tek merkezden yönet. Performansını takip et, içeriklerini geliştir ve gerçek kitleni büyüt.</p>
-  <button onclick="location.href='panel.html'">PANELE GİR →</button>
-  <div class="small">YouTube • Spotify • İçerik Analizi</div>
-  <div class="small">© 2026 BoostPanel</div>
+<div class="box">
+  <h2>BoostPanel Bağlantı & İstatistik</h2>
+  <input id="workerUrl" placeholder="https://senin-worker.workers.dev" />
+  <button onclick="checkHealth()">Sağlık Kontrolü</button>
+  <input id="ytHandle" placeholder="YouTube @handle veya Kanal ID (örn: @Google)" />
+  <button onclick="fetchYT()">YouTube Kanalı Getir</button>
+  <input id="spUrl" placeholder="https://open.spotify.com/track/..." />
+  <button onclick="fetchSpotify()">Spotify Önizleme</button>
+  <pre id="out">Hazır.</pre>
 </div>
+<script>
+const out = document.getElementById("out");
+const wInput = document.getElementById("workerUrl");
+wInput.value = localStorage.getItem("bp_worker") || "";
+wInput.addEventListener("change", () => localStorage.setItem("bp_worker", wInput.value.trim()));
+
+async function checkHealth(){
+  const base = wInput.value.trim().replace(/\/+$/,"");
+  const r = await fetch(base + "/api/health");
+  out.textContent = JSON.stringify(await r.json(), null, 2);
+}
+async function fetchYT(){
+  const base = wInput.value.trim().replace(/\/+$/,"");
+  const val = document.getElementById("ytHandle").value.trim();
+  const q = val.startsWith("UC") ? `id=${encodeURIComponent(val)}` : `handle=${encodeURIComponent(val)}`;
+  const r = await fetch(`${base}/api/youtube/channel?${q}`);
+  out.textContent = JSON.stringify(await r.json(), null, 2);
+}
+async function fetchSpotify(){
+  const base = wInput.value.trim().replace(/\/+$/,"");
+  const u = document.getElementById("spUrl").value.trim();
+  const r = await fetch(`${base}/api/spotify/oembed?url=${encodeURIComponent(u)}`);
+  out.textContent = JSON.stringify(await r.json(), null, 2);
+}
+</script>
 </body>
 </html>
