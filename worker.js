@@ -17,6 +17,7 @@ function json(data, status = 200, origin = "*") {
 
 function validLink(value, domains) {
   if (!value) return false;
+
   try {
     const parsed = new URL(value);
     return parsed.protocol === "https:" &&
@@ -27,69 +28,6 @@ function validLink(value, domains) {
   } catch {
     return false;
   }
-}
-
-async function youtubeChannel(env, params) {
-  if (!env.YOUTUBE_API_KEY) {
-    return {
-      error: "YouTube API anahtarı henüz Cloudflare Secret olarak eklenmedi."
-    };
-  }
-
-  const id = params.get("id");
-  const handle = params.get("handle");
-
-  if (!id && !handle) {
-    return { error: "Kanal ID veya handle gerekli." };
-  }
-
-  const api = new URL(
-    "https://www.googleapis.com/youtube/v3/channels"
-  );
-
-  api.searchParams.set("part", "snippet,statistics");
-  api.searchParams.set("key", env.YOUTUBE_API_KEY);
-
-  if (id) {
-    api.searchParams.set("id", id);
-  } else {
-    api.searchParams.set(
-      "forHandle",
-      handle.replace(/^@/, "")
-    );
-  }
-
-  const response = await fetch(api.toString());
-  const result = await response.json();
-
-  if (!response.ok) {
-    return {
-      error: "YouTube API isteği başarısız.",
-      details: result.error?.message || "Bilinmeyen API hatası."
-    };
-  }
-
-  if (!result.items || result.items.length === 0) {
-    return { error: "YouTube kanalı bulunamadı." };
-  }
-
-  const channel = result.items[0];
-  const stats = channel.statistics || {};
-
-  return {
-    success: true,
-    channel: {
-      id: channel.id,
-      title: channel.snippet?.title || "",
-      description: channel.snippet?.description || "",
-      thumbnail: channel.snippet?.thumbnails?.high?.url ||
-        channel.snippet?.thumbnails?.default?.url || "",
-      subscribers: stats.subscriberCount ?? null,
-      views: stats.viewCount ?? null,
-      videos: stats.videoCount ?? null,
-      hiddenSubscribers: stats.hiddenSubscriberCount ?? false
-    }
-  };
 }
 
 export default {
@@ -126,41 +64,89 @@ export default {
       }, 200, corsOrigin);
     }
 
-    if (url.pathname === "/api/youtube/channel" && request.method === "GET") {
-      try {
-        const result = await youtubeChannel(env, url.searchParams);
-        return json(result, result.error ? 400 : 200, corsOrigin);
-      } catch {
-        return json({
-          success: false,
-          error: "YouTube kanal bilgileri alınamadı."
-        }, 500, corsOrigin);
-      }
-    }
-
     if (url.pathname === "/api/validate-links" && request.method === "POST") {
       try {
         const body = await request.json();
 
-        const youtube = validLink(body.youtube, [
-          "youtube.com", "youtu.be"
-        ]);
+        return json({
+          success: true,
+          youtube: validLink(body.youtube, ["youtube.com", "youtu.be"]),
+          spotify: validLink(body.spotify, ["spotify.com"]),
+          message: "Bağlantı kontrol edildi. Bu işlem hesap sahipliğini doğrulamaz."
+        }, 200, corsOrigin);
+      } catch {
+        return json({ success: false, error: "Geçersiz istek." }, 400, corsOrigin);
+      }
+    }
 
-        const spotify = validLink(body.spotify, [
-          "spotify.com"
-        ]);
+    if (url.pathname === "/api/youtube/channel" && request.method === "GET") {
+      if (!env.YOUTUBE_API_KEY) {
+        return json({
+          success: false,
+          error: "YouTube API anahtarı tanımlanmamış."
+        }, 503, corsOrigin);
+      }
+
+      const id = url.searchParams.get("id");
+      const handle = url.searchParams.get("handle");
+
+      if (!id && !handle) {
+        return json({
+          success: false,
+          error: "Kanal ID veya handle gerekli."
+        }, 400, corsOrigin);
+      }
+
+      const api = new URL("https://www.googleapis.com/youtube/v3/channels");
+      api.searchParams.set("part", "snippet,statistics");
+      api.searchParams.set("key", env.YOUTUBE_API_KEY);
+
+      if (id) {
+        api.searchParams.set("id", id);
+      } else {
+        api.searchParams.set("forHandle", handle.replace(/^@/, ""));
+      }
+
+      try {
+        const response = await fetch(api.toString());
+        const data = await response.json();
+
+        if (!response.ok) {
+          return json({
+            success: false,
+            error: data.error?.message || "YouTube API hatası."
+          }, 502, corsOrigin);
+        }
+
+        const channel = data.items?.[0];
+
+        if (!channel) {
+          return json({
+            success: false,
+            error: "YouTube kanalı bulunamadı."
+          }, 404, corsOrigin);
+        }
+
+        const stats = channel.statistics || {};
 
         return json({
           success: true,
-          youtube,
-          spotify,
-          message: "Bağlantı kontrolü tamamlandı. Bu işlem hesap sahipliğini doğrulamaz."
+          channel: {
+            id: channel.id,
+            title: channel.snippet?.title || "",
+            thumbnail: channel.snippet?.thumbnails?.high?.url || "",
+            subscribers: stats.subscriberCount ?? null,
+            views: stats.viewCount ?? null,
+            videos: stats.videoCount ?? null,
+            hiddenSubscribers: stats.hiddenSubscriberCount ?? false
+          }
         }, 200, corsOrigin);
+
       } catch {
         return json({
           success: false,
-          error: "Geçersiz istek."
-        }, 400, corsOrigin);
+          error: "YouTube bağlantısı kurulamadı."
+        }, 500, corsOrigin);
       }
     }
 
