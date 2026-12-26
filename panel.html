@@ -1,342 +1,59 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BoostPanel — YouTube & Spotify Takip</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      padding: 20px;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .container { max-width: 900px; margin: 0 auto; display: grid; gap: 18px; }
-    h1 { margin: 0 0 4px; font-size: 1.6rem; }
-    h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--accent); }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin: 0; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-    input, textarea, select {
-      flex: 1;
-      min-width: 180px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    textarea { width: 100%; min-height: 60px; resize: vertical; }
-    button {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { opacity: 0.9; }
-    button.secondary { background: #334155; color: var(--text); }
-    button.danger { background: var(--red); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
-    .status {
-      font-size: 0.85rem;
-      padding: 6px 10px;
-      border-radius: 6px;
-      display: inline-block;
-      background: #0f172a;
-      color: var(--muted);
-    }
-    .status.ok { color: var(--green); border: 1px solid var(--green); }
-    .status.err { color: var(--red); border: 1px solid var(--red); }
-    .preview {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-    }
-    .preview img { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; }
-    .stats { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
-    .stats b { color: var(--text); }
-    pre {
-      background: #020617;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      overflow-x: auto;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      max-height: 240px;
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .total-box { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>BoostPanel</h1>
-      <p class="subtitle">YouTube & Spotify canlı veri kontrolü + manuel kampanya ve bütçe defteri</p>
-    </header>
+<script>
+const out = document.getElementById("out");
+const wInput = document.getElementById("workerUrl");
+const healthBadge = document.getElementById("healthBadge");
 
-    <!-- 1. Worker Bağlantısı -->
-    <section class="card">
-      <h2>1. Cloudflare Worker Bağlantısı</h2>
-      <div class="row">
-        <input id="workerUrl" type="url" placeholder="https://sosyal-panel.<kullanici>.workers.dev" />
-        <button onclick="checkHealth()">Sağlık Kontrolü</button>
-      </div>
-      <div id="healthBadge" class="status">Henüz kontrol edilmedi</div>
-    </section>
+const DEFAULT_WORKER = ""; // İstersen buraya kendi https://....workers.dev adresini yaz
+wInput.value = localStorage.getItem("bp_worker") || DEFAULT_WORKER;
 
-    <!-- 2. YouTube Kanal Kontrolü -->
-    <section class="card">
-      <h2>2. YouTube Kanal Verisi</h2>
-      <div class="row">
-        <input id="ytHandle" type="text" placeholder="@kanaladi, UC... ID veya YouTube linki" />
-        <button onclick="fetchYT()">YouTube Kanalı Getir</button>
-      </div>
-      <div id="ytPreview"></div>
-    </section>
+wInput.addEventListener("change", () => {
+  localStorage.setItem("bp_worker", wInput.value.trim().replace(/\/+$/, ""));
+});
 
-    <!-- 3. Spotify Önizleme -->
-    <section class="card">
-      <h2>3. Spotify Parça / Playlist Önizleme</h2>
-      <div class="row">
-        <input id="spUrl" type="url" placeholder="https://open.spotify.com/track/..." />
-        <button onclick="fetchSpotify()">Spotify Önizleme</button>
-      </div>
-      <div id="spPreview"></div>
-    </section>
+function getBase() {
+  let raw = (wInput.value || "").trim().replace(/\/+$/, "");
+  if (raw && !/^https?:\/\//i.test(raw)) raw = "https://" + raw;
+  if (!raw || !raw.includes(".workers.dev")) {
+    throw new Error("Geçerli bir Cloudflare Worker adresi gir (örn: https://sosyal-panel.xxx.workers.dev)");
+  }
+  wInput.value = raw;
+  localStorage.setItem("bp_worker", raw);
+  return raw;
+}
 
-    <!-- 4. Manuel Kampanya & Not Defteri -->
-    <section class="card">
-      <h2>4. Manuel Kampanya & Bütçe Defteri</h2>
-      <div class="row">
-        <input id="cName" type="text" placeholder="Şarkı / Video adı" />
-        <select id="cPlatform">
-          <option value="YouTube">YouTube</option>
-          <option value="Spotify">Spotify</option>
-          <option value="İkisi">YouTube + Spotify</option>
-        </select>
-        <input id="cBudget" type="number" min="0" step="10" placeholder="Bütçe (TL)" />
-        <input id="cClicks" type="number" min="0" placeholder="Tıklanma / Gösterim" />
-      </div>
-      <textarea id="cNote" placeholder="Not: ör. Shorts kesiti eklendi, kapak yenilendi..."></textarea>
-      <div class="row" style="margin-top: 10px;">
-        <button onclick="addCampaign()">Kayda Ekle</button>
-        <button class="secondary" onclick="clearCampaigns()">Tüm Kayıtları Temizle</button>
-      </div>
-      <div id="campaignList"></div>
-      <div id="campaignTotals" class="total-box"></div>
-    </section>
+async function safeFetch(url) {
+  out.textContent = "İstek gönderiliyor: " + url;
+  let r;
+  try {
+    r = await fetch(url, { mode: "cors" });
+  } catch (err) {
+    throw new Error("Ağ veya CORS engeli (tarayıcı isteği durdurdu): " + err.message);
+  }
+  const text = await r.text();
+  let data;
+  try { data = JSON.parse(text); } catch { data = { raw: text }; }
+  if (!r.ok) {
+    out.textContent = `HATA (${r.status}):\n` + JSON.stringify(data, null, 2);
+    return null;
+  }
+  out.textContent = JSON.stringify(data, null, 2);
+  return data;
+}
 
-    <!-- 5. Ham API Çıktısı / Hata Ekranı -->
-    <section class="card">
-      <h2>Teknik Çıktı (Hata / JSON)</h2>
-      <pre id="out">Burada istek sonuçları ve varsa hata detayları görünecek.</pre>
-    </section>
-  </div>
-
-  <script>
-    const out = document.getElementById("out");
-    const wInput = document.getElementById("workerUrl");
-    const healthBadge = document.getElementById("healthBadge");
-
-    wInput.value = localStorage.getItem("bp_worker") || "";
-    wInput.addEventListener("change", () => {
-      localStorage.setItem("bp_worker", wInput.value.trim().replace(/\/+$/, ""));
-    });
-
-    function getBase() {
-      const raw = wInput.value.trim().replace(/\/+$/, "");
-      if (!raw) throw new Error("Önce Cloudflare Worker URL gir (https://...workers.dev)");
-      localStorage.setItem("bp_worker", raw);
-      return raw;
+async function checkHealth() {
+  try {
+    const data = await safeFetch(getBase() + "/api/health");
+    if (data && data.status === "online") {
+      healthBadge.className = "status ok";
+      healthBadge.textContent = `Online • YouTube: ${data.youtube} • Spotify: ${data.spotify}`;
+    } else {
+      healthBadge.className = "status err";
+      healthBadge.textContent = "Bağlantı başarısız. Alttaki teknik çıktıya bak.";
     }
-
-    async function safeFetch(url) {
-      out.textContent = "İstek gönderiliyor: " + url;
-      const r = await fetch(url);
-      const text = await r.text();
-      let data;
-      try { data = JSON.parse(text); } catch { data = { raw: text }; }
-      if (!r.ok) {
-        out.textContent = `HATA (${r.status}):\n` + JSON.stringify(data, null, 2);
-        return null;
-      }
-      out.textContent = JSON.stringify(data, null, 2);
-      return data;
-    }
-
-    async function checkHealth() {
-      try {
-        const data = await safeFetch(getBase() + "/api/health");
-        if (data && data.status === "online") {
-          healthBadge.className = "status ok";
-          healthBadge.textContent = `Online • YouTube: ${data.youtube} • Spotify: ${data.spotify}`;
-        } else {
-          healthBadge.className = "status err";
-          healthBadge.textContent = "Bağlantı başarısız. Alttaki teknik çıktıya bak.";
-        }
-      } catch (e) {
-        healthBadge.className = "status err";
-        healthBadge.textContent = "Hata: " + e.message;
-        out.textContent = "Bağlantı hatası: " + e.message;
-      }
-    }
-
-    async function fetchYT() {
-      const box = document.getElementById("ytPreview");
-      box.innerHTML = "";
-      try {
-        const val = document.getElementById("ytHandle").value.trim();
-        if (!val) return (out.textContent = "YouTube @handle, UC... ID veya kanal linki gir.");
-        const clean = val.replace(/^https?:\/\/(www\.)?youtube\.com\//, "").replace(/^channel\//, "").split("?")[0].split("/")[0];
-        const q = clean.startsWith("UC")
-          ? `id=${encodeURIComponent(clean)}`
-          : `handle=${encodeURIComponent(clean)}`;
-        const data = await safeFetch(`${getBase()}/api/youtube/channel?${q}`);
-        if (data && data.channel) {
-          const c = data.channel;
-          const subs = c.hiddenSubscribers ? "Gizli" : Number(c.subscribers || 0).toLocaleString("tr-TR");
-          const views = Number(c.views || 0).toLocaleString("tr-TR");
-          const vids = Number(c.videos || 0).toLocaleString("tr-TR");
-          box.innerHTML = `
-            <div class="preview">
-              ${c.thumbnail ? `<img src="${c.thumbnail}" alt="Kanal" />` : ""}
-              <div>
-                <strong>${c.title}</strong>
-                <div class="stats">
-                  <span>Abone: <b>${subs}</b></span>
-                  <span>İzlenme: <b>${views}</b></span>
-                  <span>Video: <b>${vids}</b></span>
-                </div>
-              </div>
-            </div>`;
-        }
-      } catch (e) {
-        out.textContent = "YouTube bağlantı hatası: " + e.message;
-      }
-    }
-
-    async function fetchSpotify() {
-      const box = document.getElementById("spPreview");
-      box.innerHTML = "";
-      try {
-        const u = document.getElementById("spUrl").value.trim();
-        if (!u) return (out.textContent = "Spotify linki gir.");
-        const data = await safeFetch(`${getBase()}/api/spotify/oembed?url=${encodeURIComponent(u)}`);
-        if (data && data.track) {
-          const t = data.track;
-          box.innerHTML = `
-            <div class="preview">
-              ${t.thumbnail ? `<img src="${t.thumbnail}" alt="Spotify" />` : ""}
-              <div>
-                <strong>${t.title}</strong>
-                <div class="stats"><span>Kaynak: <b>${t.provider}</b></span></div>
-              </div>
-            </div>`;
-        }
-      } catch (e) {
-        out.textContent = "Spotify bağlantı hatası: " + e.message;
-      }
-    }
-
-    // Manuel Kampanya Defteri (localStorage)
-    const STORAGE_KEY = "bp_campaigns";
-    function loadCampaigns() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-      catch { return []; }
-    }
-    function saveCampaigns(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      renderCampaigns();
-    }
-    function addCampaign() {
-      const name = document.getElementById("cName").value.trim();
-      if (!name) return alert("Şarkı veya video adı gir.");
-      const list = loadCampaigns();
-      list.unshift({
-        id: Date.now(),
-        date: new Date().toLocaleDateString("tr-TR"),
-        name,
-        platform: document.getElementById("cPlatform").value,
-        budget: Number(document.getElementById("cBudget").value || 0),
-        clicks: Number(document.getElementById("cClicks").value || 0),
-        note: document.getElementById("cNote").value.trim()
-      });
-      document.getElementById("cName").value = "";
-      document.getElementById("cBudget").value = "";
-      document.getElementById("cClicks").value = "";
-      document.getElementById("cNote").value = "";
-      saveCampaigns(list);
-    }
-    function deleteCampaign(id) {
-      saveCampaigns(loadCampaigns().filter((item) => item.id !== id));
-    }
-    function clearCampaigns() {
-      if (confirm("Tüm kampanya kayıtları silinsin mi?")) saveCampaigns([]);
-    }
-    function renderCampaigns() {
-      const list = loadCampaigns();
-      const container = document.getElementById("campaignList");
-      const totals = document.getElementById("campaignTotals");
-      if (!list.length) {
-        container.innerHTML = `<p class="subtitle" style="margin-top:10px;">Henüz kayıt yok.</p>`;
-        totals.textContent = "";
-        return;
-      }
-      const totalBudget = list.reduce((s, x) => s + x.budget, 0);
-      const totalClicks = list.reduce((s, x) => s + x.clicks, 0);
-      container.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Tarih</th><th>Şarkı/Video</th><th>Platform</th><th>Bütçe</th><th>Tıklama</th><th>Not</th><th></th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map(x => `
-              <tr>
-                <td>${x.date}</td>
-                <td><b>${x.name}</b></td>
-                <td>${x.platform}</td>
-                <td>${x.budget.toLocaleString("tr-TR")} TL</td>
-                <td>${x.clicks.toLocaleString("tr-TR")}</td>
-                <td>${x.note || "-"}</td>
-                <td><button class="danger" onclick="deleteCampaign(${x.id})">Sil</button></td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>`;
-      totals.textContent = `Toplam Kayıt: ${list.length} • Toplam Bütçe: ${totalBudget.toLocaleString("tr-TR")} TL • Toplam Tıklama: ${totalClicks.toLocaleString("tr-TR")}`;
-    }
-    renderCampaigns();
-  </script>
-</body>
-</html>
+  } catch (e) {
+    healthBadge.className = "status err";
+    healthBadge.textContent = e.message;
+    out.textContent = e.message;
+  }
+}
+</script>
