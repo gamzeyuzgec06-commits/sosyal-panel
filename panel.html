@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>BoostPanel | Yönetim</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
@@ -19,18 +20,32 @@ h1{font-size:25px}
 .card{background:#141414;border:1px solid #292929;border-radius:15px;padding:20px}
 .card h3{margin-top:0}
 .number{font-size:27px;font-weight:bold;color:#ef4444;margin:15px 0}
-.tag{font-size:12px;color:#aaa}
+.tag{font-size:12px;color:#aaa;line-height:1.6}
 .section{background:#141414;border:1px solid #292929;padding:22px;border-radius:15px;margin:18px 0}
 input{width:100%;padding:13px;background:#090909;border:1px solid #333;color:white;border-radius:9px;margin:8px 0 15px}
 button{padding:13px 18px;background:#e83239;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
 button:hover{background:#b91c24}
 .secondary{background:#292929}
 a.action{display:inline-block;background:#252525;color:white;text-decoration:none;padding:12px;border-radius:8px;margin:5px 5px 5px 0;font-size:13px}
-.status{color:#aaa;font-size:13px;margin-top:12px}
+.status{color:#aaa;font-size:13px;margin-top:12px;line-height:1.6}
+.channel-profile{display:flex;align-items:center;gap:12px;margin:15px 0}
+.channel-profile img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #ed343b}
+.channel-name{font-size:16px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:#0c0c0c;border:1px solid #292929;border-radius:10px;padding:12px 8px}
+.stat strong{display:block;color:#ef4444;font-size:19px;margin-bottom:5px}
+.stat span{font-size:11px;color:#aaa}
 footer{text-align:center;color:#666;font-size:12px;padding:30px}
-@media(max-width:550px){.grid{grid-template-columns:1fr}header{padding:17px}}
+@media(max-width:550px){
+ .grid{grid-template-columns:1fr}
+ header{padding:17px}
+ .stats{gap:5px}
+ .stat{padding:10px 6px}
+ .stat strong{font-size:16px}
+}
 </style>
 </head>
+
 <body>
 <header>
  <div class="logo">BOOST<span>PANEL</span></div>
@@ -42,20 +57,50 @@ footer{text-align:center;color:#666;font-size:12px;padding:30px}
 <p class="sub">Hesaplarını yönet, performansını izle ve büyüme fırsatlarını keşfet.</p>
 
 <div class="grid">
+
  <div class="card">
   <h3>▶️ YouTube</h3>
-  <div class="number">—</div>
-  <div class="tag">Canlı abone ve izlenme verisi henüz bağlanmadı.</div>
+
+  <div id="youtubeProfile" style="display:none">
+   <div class="channel-profile">
+    <img id="channelAvatar" alt="Kanal fotoğrafı">
+    <div>
+     <div class="channel-name" id="channelName">-</div>
+     <div class="tag">YouTube kanalı</div>
+    </div>
+   </div>
+
+   <div class="stats">
+    <div class="stat">
+     <strong id="ytSubscribers">-</strong>
+     <span>Abone</span>
+    </div>
+    <div class="stat">
+     <strong id="ytViews">-</strong>
+     <span>Toplam izlenme</span>
+    </div>
+    <div class="stat">
+     <strong id="ytVideos">-</strong>
+     <span>Video</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="number" id="ytMainNumber">—</div>
+  <div class="tag" id="ytInfo">YouTube kanal bağlantısı bekleniyor.</div>
   <br>
-  <a class="action" href="https://studio.youtube.com/" target="_blank">YouTube Studio</a>
+  <button class="secondary" onclick="loadYouTubeChannel()">Verileri Yenile</button>
+  <a class="action" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Studio</a>
  </div>
+
  <div class="card">
   <h3>♫ Spotify</h3>
   <div class="number">—</div>
   <div class="tag">Canlı dinlenme ve takipçi verisi henüz bağlanmadı.</div>
   <br>
-  <a class="action" href="https://artists.spotify.com/" target="_blank">Spotify for Artists</a>
+  <a class="action" href="https://artists.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify for Artists</a>
  </div>
+
 </div>
 
 <div class="section">
@@ -75,9 +120,9 @@ footer{text-align:center;color:#666;font-size:12px;padding:30px}
 <div class="section">
 <h3>Organik büyüme araçları</h3>
 <p class="sub">Gerçek dinleyici ve izleyicilere ulaşmak için içeriklerini tanıt.</p>
-<a class="action" href="https://support.google.com/youtube/" target="_blank">YouTube Rehberi</a>
-<a class="action" href="https://artists.spotify.com/" target="_blank">Spotify Sanatçı Araçları</a>
-<a class="action" href="https://ads.google.com/" target="_blank">YouTube Reklamları</a>
+<a class="action" href="https://support.google.com/youtube/" target="_blank" rel="noopener noreferrer">YouTube Rehberi</a>
+<a class="action" href="https://artists.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify Sanatçı Araçları</a>
+<a class="action" href="https://ads.google.com/" target="_blank" rel="noopener noreferrer">YouTube Reklamları</a>
 </div>
 
 <div class="section">
@@ -86,30 +131,159 @@ footer{text-align:center;color:#666;font-size:12px;padding:30px}
 </div>
 
 </main>
+
 <footer>BOOSTPANEL © 2026 | Sosyal Medya Yönetimi</footer>
 
 <script>
+const WORKER_URL = "https://sosyal-panel.gamzeyuzgec06.workers.dev";
+
+const youtubeInput = document.getElementById("youtube");
+const spotifyInput = document.getElementById("spotify");
+const statusText = document.getElementById("status");
+
+function formatNumber(value){
+ if(value === null || value === undefined || value === ""){
+  return "Gizli";
+ }
+ return Number(value).toLocaleString("tr-TR");
+}
+
+function getYouTubeIdentifier(value){
+ try{
+  const url = new URL(value);
+  const host = url.hostname.replace(/^www\./,"").toLowerCase();
+
+  if(host === "youtu.be"){
+   return {error:"Video bağlantısı yerine kanal bağlantısını gir."};
+  }
+
+  if(host !== "youtube.com" && host !== "m.youtube.com"){
+   return {error:"Geçerli bir YouTube kanal bağlantısı gir."};
+  }
+
+  const parts = url.pathname.split("/").filter(Boolean);
+
+  if(parts.length && parts[0].startsWith("@")){
+   return {type:"handle",value:parts[0].slice(1)};
+  }
+
+  if(parts.length >= 2 && parts[0] === "channel"){
+   return {type:"id",value:parts[1]};
+  }
+
+  return {error:"Kanal bağlantısı @kullanıcıadı veya /channel/ID biçiminde olmalı."};
+
+ }catch{
+  return {error:"YouTube bağlantısı geçersiz."};
+ }
+}
+
+async function loadYouTubeChannel(){
+ const yt = youtubeInput.value.trim();
+
+ if(!yt){
+  statusText.textContent = "Önce YouTube kanal bağlantısını gir.";
+  return;
+ }
+
+ const identifier = getYouTubeIdentifier(yt);
+
+ if(identifier.error){
+  document.getElementById("ytInfo").textContent = identifier.error;
+  statusText.textContent = identifier.error;
+  return;
+ }
+
+ const info = document.getElementById("ytInfo");
+ info.textContent = "Kanal bilgileri yükleniyor...";
+ document.getElementById("ytMainNumber").textContent = "Yükleniyor...";
+
+ try{
+  const params = new URLSearchParams();
+  params.set(identifier.type,identifier.value);
+
+  const response = await fetch(
+   WORKER_URL + "/api/youtube/channel?" + params.toString()
+  );
+
+  const data = await response.json();
+
+  if(!response.ok || data.success === false){
+   throw new Error(data.error || "Kanal bilgileri alınamadı.");
+  }
+
+  const channel = data.channel || data.data || data;
+
+  const title = channel.title || channel.name || "YouTube Kanalı";
+  const avatar = channel.thumbnail || channel.avatar || channel.image || "";
+  const subscribers = channel.subscribers ?? channel.subscriberCount;
+  const views = channel.views ?? channel.viewCount;
+  const videos = channel.videos ?? channel.videoCount;
+
+  document.getElementById("channelName").textContent = title;
+
+  const avatarElement = document.getElementById("channelAvatar");
+
+  if(avatar){
+   avatarElement.src = avatar;
+   avatarElement.style.display = "block";
+  }else{
+   avatarElement.style.display = "none";
+  }
+
+  document.getElementById("ytSubscribers").textContent = formatNumber(subscribers);
+  document.getElementById("ytViews").textContent = formatNumber(views);
+  document.getElementById("ytVideos").textContent = formatNumber(videos);
+
+  document.getElementById("youtubeProfile").style.display = "block";
+  document.getElementById("ytMainNumber").textContent = formatNumber(subscribers);
+  info.textContent = "Kanal verileri başarıyla alındı.";
+  statusText.textContent = "YouTube kanal bilgileri güncellendi.";
+
+ }catch(error){
+  document.getElementById("ytMainNumber").textContent = "—";
+  info.textContent = "Veriler alınamadı: " + error.message;
+  statusText.textContent = "Bağlantı hatası. Worker ve API ayarlarını kontrol et.";
+ }
+}
+
 function saveAccounts(){
- const yt=document.getElementById('youtube').value.trim();
- const sp=document.getElementById('spotify').value.trim();
+ const yt = youtubeInput.value.trim();
+ const sp = spotifyInput.value.trim();
 
  if(yt && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(yt)){
-  alert('Geçerli bir YouTube bağlantısı gir.');
-  return;
- }
- if(sp && !/^https:\/\/(open\.)?spotify\.com\//i.test(sp)){
-  alert('Geçerli bir Spotify bağlantısı gir.');
+  alert("Geçerli bir YouTube bağlantısı gir.");
   return;
  }
 
- localStorage.setItem('boost_youtube',yt);
- localStorage.setItem('boost_spotify',sp);
- document.getElementById('status').textContent='Bağlantılar bu tarayıcıya kaydedildi.';
+ if(sp && !/^https:\/\/(open\.)?spotify\.com\//i.test(sp)){
+  alert("Geçerli bir Spotify bağlantısı gir.");
+  return;
+ }
+
+ localStorage.setItem("boost_youtube",yt);
+ localStorage.setItem("boost_spotify",sp);
+
+ statusText.textContent = "Bağlantılar bu tarayıcıya kaydedildi.";
+
+ if(yt){
+  loadYouTubeChannel();
+ }else{
+  document.getElementById("youtubeProfile").style.display = "none";
+  document.getElementById("ytMainNumber").textContent = "—";
+  document.getElementById("ytInfo").textContent = "YouTube kanal bağlantısı bekleniyor.";
+ }
 }
-document.getElementById('youtube').value=localStorage.getItem('boost_youtube')||'';
-document.getElementById('spotify').value=localStorage.getItem('boost_spotify')||'';
-if(localStorage.getItem('boost_youtube')||localStorage.getItem('boost_spotify')){
- document.getElementById('status').textContent='Kayıtlı bağlantılar yüklendi.';
+
+youtubeInput.value = localStorage.getItem("boost_youtube") || "";
+spotifyInput.value = localStorage.getItem("boost_spotify") || "";
+
+if(youtubeInput.value || spotifyInput.value){
+ statusText.textContent = "Kayıtlı bağlantılar yüklendi.";
+}
+
+if(youtubeInput.value){
+ loadYouTubeChannel();
 }
 </script>
 </body>
