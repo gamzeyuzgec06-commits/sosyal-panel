@@ -3,95 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BoostPanel — Kampanya & Analiz Paneli</title>
+  <title>BoostPanel</title>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --card: #121826;
-      --card-2: #182033;
-      --line: #26324d;
-      --text: #e6edf7;
-      --muted: #93a4bf;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --err: #ef4444;
-      --warn: #f59e0b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px;
-    }
-    .wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 16px; }
-    .top {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
-    }
-    h1 { margin: 0; font-size: 20px; }
-    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .status {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
-    }
-    .status.ok { border-color: rgba(34,197,94,.45); color: #86efac; background: rgba(34,197,94,.12); }
-    .status.err { border-color: rgba(239,68,68,.45); color: #fca5a5; background: rgba(239,68,68,.12); }
-
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-    .kpi .label { font-size: 12px; color: var(--muted); }
-    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 6px; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-    .card h2 { margin: 0 0 10px; font-size: 15px; }
-
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
-    input, select, button {
-      border-radius: 10px; border: 1px solid var(--line);
-      background: var(--card-2); color: var(--text); padding: 10px 12px; font-size: 13px;
-    }
-    input { flex: 1; min-width: 150px; }
-    input::placeholder { color: #6f82a3; }
-    button { cursor: pointer; font-weight: 600; transition: .15s ease; }
-    button:hover { border-color: var(--accent); }
-    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    button.ghost { background: transparent; }
-    button.danger { border-color: rgba(239,68,68,.4); color: #fca5a5; background: rgba(239,68,68,.08); }
-
-    .preview {
-      margin-top: 12px; display: flex; gap: 12px; align-items: center;
-      background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
-    }
-    .preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
-    .stats { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .stats b { color: var(--text); }
-
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-    th { color: var(--muted); font-weight: 600; }
-    .pill {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px;
-      background: var(--card-2); border: 1px solid var(--line);
-    }
-
-    pre {
-      margin: 0; padding: 12px; border-radius: 12px; background: #070a10; border: 1px solid var(--line);
-      color: #cbd5e1; font-size: 12px; overflow-x: auto; max-height: 240px;
-    }
+    :root { --bg:#0b0f17; --card:#121826; --card2:#182033; --line:#26324d; --text:#e6edf7; --muted:#93a4bf; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+    .wrap { max-width:1040px; margin:0 auto; display:grid; gap:14px; }
+    .top, .card, .kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    h1 { margin:0; font-size:20px; } h2 { margin:0 0 10px; font-size:15px; }
+    .sub { color:var(--muted); font-size:13px; }
+    .status { padding:6px 12px; border-radius:999px; font-size:12px; border:1px solid var(--line); background:var(--card2); }
+    .status.ok { color:#86efac; border-color:rgba(34,197,94,.5); background:rgba(34,197,94,.12); }
+    .status.err { color:#fca5a5; border-color:rgba(239,68,68,.5); background:rgba(239,68,68,.12); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+    .kpi .val { font-size:20px; font-weight:700; margin-top:6px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; }
+    input, select, button { border-radius:10px; border:1px solid var(--line); background:var(--card2); color:var(--text); padding:10px 12px; font-size:13px; }
+    input { flex:1; min-width:150px; }
+    button { cursor:pointer; font-weight:600; }
+    button.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
+    button.danger { color:#fca5a5; border-color:rgba(239,68,68,.4); background:rgba(239,68,68,.1); }
+    .preview { margin-top:12px; display:flex; gap:12px; align-items:center; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .preview img { width:64px; height:64px; object-fit:cover; border-radius:10px; }
+    .stats { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); margin-top:6px; }
+    .stats b { color:var(--text); }
+    .table-wrap { overflow-x:auto; margin-top:10px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+    pre { margin:0; padding:12px; border-radius:12px; background:#070a10; border:1px solid var(--line); color:#cbd5e1; font-size:12px; overflow:auto; max-height:220px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1>BoostPanel</h1>
-        <div class="sub">YouTube / Spotify önizleme, tek tıkla kampanya kaydı ve CSV/JSON defteri</div>
-      </div>
+      <div><h1>BoostPanel</h1><div class="sub">YouTube / Spotify önizleme ve kampanya defteri</div></div>
       <div id="healthBadge" class="status">Bağlantı bekleniyor</div>
     </div>
 
@@ -103,22 +50,21 @@
     </div>
 
     <div class="kpis">
-      <div class="kpi"><div class="label">Toplam Kayıt</div><div class="val" id="kpiCount">0</div></div>
-      <div class="kpi"><div class="label">Toplam Bütçe</div><div class="val" id="kpiBudget">0 TL</div></div>
-      <div class="kpi"><div class="label">Toplam Tıklama</div><div class="val" id="kpiClicks">0</div></div>
-      <div class="kpi"><div class="label">Ort. Tıklama Başı (CPC)</div><div class="val" id="kpiCpc">-</div></div>
+      <div class="kpi"><div class="sub">Kayıt</div><div class="val" id="kpiCount">0</div></div>
+      <div class="kpi"><div class="sub">Bütçe</div><div class="val" id="kpiBudget">0 TL</div></div>
+      <div class="kpi"><div class="sub">Tıklama</div><div class="val" id="kpiClicks">0</div></div>
+      <div class="kpi"><div class="sub">Ort. CPC</div><div class="val" id="kpiCpc">-</div></div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h2>YouTube Kanal Analizi</h2>
+        <h2>YouTube Kanal</h2>
         <div class="row">
-          <input id="ytHandle" type="text" placeholder="@handle, UC... veya kanal linki" />
+          <input id="ytHandle" type="text" placeholder="@handle, UC..., isim veya link" />
           <button class="primary" onclick="fetchYT()">Getir</button>
         </div>
         <div id="ytPreview"></div>
       </div>
-
       <div class="card">
         <h2>Spotify Önizleme</h2>
         <div class="row">
@@ -130,7 +76,7 @@
     </div>
 
     <div class="card">
-      <h2>Kampanya & Bütçe Defteri</h2>
+      <h2>Kampanya Defteri</h2>
       <div class="row" style="margin-bottom:10px;">
         <input id="cName" type="text" placeholder="Şarkı / video / kanal adı" />
         <select id="cPlatform">
@@ -138,31 +84,23 @@
           <option value="Spotify">Spotify</option>
           <option value="Diğer">Diğer</option>
         </select>
-        <input id="cBudget" type="number" min="0" step="0.01" placeholder="Bütçe (TL)" style="max-width:140px;" />
-        <input id="cClicks" type="number" min="0" step="1" placeholder="Tıklama" style="max-width:130px;" />
-        <input id="cNote" type="text" placeholder="Not (opsiyonel)" />
-        <button class="primary" onclick="addCampaign()">Kayda Ekle</button>
+        <input id="cBudget" type="number" min="0" step="0.01" placeholder="Bütçe (TL)" style="max-width:135px;" />
+        <input id="cClicks" type="number" min="0" step="1" placeholder="Tıklama" style="max-width:125px;" />
+        <input id="cNote" type="text" placeholder="Not" />
+        <button class="primary" onclick="addCampaign()">Ekle</button>
       </div>
-
-      <div class="toolbar">
-        <div class="row">
-          <input id="searchBox" type="text" placeholder="Kayıtlarda ara..." oninput="renderCampaigns()" style="min-width:180px;" />
-          <select id="filterPlatform" onchange="renderCampaigns()">
-            <option value="ALL">Tüm Platformlar</option>
-            <option value="YouTube">YouTube</option>
-            <option value="Spotify">Spotify</option>
-            <option value="Diğer">Diğer</option>
-          </select>
-        </div>
-        <div class="row">
-          <button class="ghost" onclick="exportCSV()">CSV İndir</button>
-          <button class="ghost" onclick="exportJSON()">JSON Yedek</button>
-          <button class="ghost" onclick="document.getElementById('importFile').click()">Yedek Yükle</button>
-          <input id="importFile" type="file" accept="application/json" style="display:none;" onchange="importJSON(event)" />
-          <button class="danger" onclick="clearCampaigns()">Temizle</button>
-        </div>
+      <div class="row">
+        <input id="searchBox" type="text" placeholder="Ara..." oninput="renderCampaigns()" />
+        <select id="filterPlatform" onchange="renderCampaigns()">
+          <option value="ALL">Tümü</option>
+          <option value="YouTube">YouTube</option>
+          <option value="Spotify">Spotify</option>
+          <option value="Diğer">Diğer</option>
+        </select>
+        <button onclick="exportCSV()">CSV</button>
+        <button onclick="exportJSON()">JSON</button>
+        <button class="danger" onclick="clearCampaigns()">Temizle</button>
       </div>
-
       <div id="campaignList"></div>
     </div>
 
@@ -176,298 +114,102 @@
 const out = document.getElementById("out");
 const wInput = document.getElementById("workerUrl");
 const healthBadge = document.getElementById("healthBadge");
-const STORAGE_KEY = "bp_campaigns_v2";
-
-let lastYT = null;
-let lastSP = null;
+const KEY = "bp_campaigns_v2";
+let lastYT = null, lastSP = null;
 
 wInput.value = localStorage.getItem("bp_worker") || "";
-wInput.addEventListener("change", () => {
-  localStorage.setItem("bp_worker", normalizeUrl(wInput.value));
-});
+wInput.addEventListener("change", () => localStorage.setItem("bp_worker", norm(wInput.value)));
 
-function normalizeUrl(val) {
-  let raw = (val || "").trim().replace(/\/+$/, "");
-  if (raw && !/^https?:\/\//i.test(raw)) raw = "https://" + raw;
-  return raw;
+function norm(v) {
+  let s = (v || "").trim().replace(/\/+$/, "");
+  if (s && !/^https?:\/\//i.test(s)) s = "https://" + s;
+  return s;
 }
-
-function getBase() {
-  const raw = normalizeUrl(wInput.value);
-  if (!raw || !raw.includes(".workers.dev")) {
-    throw new Error("Geçerli bir Cloudflare Worker adresi gir (örn: https://sosyal-panel.xxx.workers.dev)");
-  }
-  wInput.value = raw;
-  localStorage.setItem("bp_worker", raw);
-  return raw;
+function base() {
+  const s = norm(wInput.value);
+  if (!s || !s.includes(".workers.dev")) throw new Error("Geçerli .workers.dev adresi gir.");
+  wInput.value = s;
+  localStorage.setItem("bp_worker", s);
+  return s;
 }
-
-async function safeFetch(url) {
-  out.textContent = "İstek gönderiliyor: " + url;
-  let res;
-  try {
-    res = await fetch(url, { mode: "cors" });
-  } catch (err) {
-    throw new Error("Ağ veya CORS engeli: " + err.message);
-  }
-  const text = await res.text();
-  let data;
-  try { data = JSON.parse(text); } catch { data = { raw: text }; }
-  if (!res.ok || data.success === false) {
-    out.textContent = `HATA (${res.status}):\n` + JSON.stringify(data, null, 2);
-    return data;
-  }
-  out.textContent = JSON.stringify(data, null, 2);
-  return data;
+async function req(url) {
+  out.textContent = "İstek: " + url;
+  const r = await fetch(url, { mode: "cors" });
+  const t = await r.text();
+  let d; try { d = JSON.parse(t); } catch { d = { raw: t }; }
+  out.textContent = JSON.stringify(d, null, 2);
+  return d;
 }
-
 async function checkHealth() {
   try {
-    const data = await safeFetch(getBase() + "/api/health");
-    if (data && data.status === "online") {
+    const d = await req(base() + "/api/health");
+    if (d?.status === "online") {
       healthBadge.className = "status ok";
-      healthBadge.textContent = `Online • YT: ${data.youtube} • SP: ${data.spotify}`;
+      healthBadge.textContent = `Online • YT: ${d.youtube} • SP: ${d.spotify}`;
     } else {
       healthBadge.className = "status err";
-      healthBadge.textContent = "Yanıt hatalı";
+      healthBadge.textContent = "Hata";
     }
-  } catch (e) {
-    healthBadge.className = "status err";
-    healthBadge.textContent = "Bağlantı hatası";
-    out.textContent = e.message;
-  }
+  } catch (e) { healthBadge.className = "status err"; healthBadge.textContent = e.message; out.textContent = e.message; }
 }
-
 async function fetchYT() {
-  const box = document.getElementById("ytPreview");
-  box.innerHTML = "";
-  lastYT = null;
+  const box = document.getElementById("ytPreview"); box.innerHTML = ""; lastYT = null;
   try {
-    const val = document.getElementById("ytHandle").value.trim();
-    if (!val) return (out.textContent = "YouTube @handle, UC..., isim veya link gir.");
-    const data = await safeFetch(`${getBase()}/api/youtube/channel?q=${encodeURIComponent(val)}`);
-    if (!data?.channel) {
-      box.innerHTML = `<div class="preview"><div class="sub">${data?.error || "Kanal bulunamadı."}</div></div>`;
-      return;
-    }
-    const c = data.channel;
-    lastYT = c;
-    const subs = c.hiddenSubscribers ? "Gizli" : Number(c.subscribers || 0).toLocaleString("tr-TR");
-    const views = Number(c.views || 0).toLocaleString("tr-TR");
-    const vids = Number(c.videos || 0).toLocaleString("tr-TR");
-    const avg = Number(c.avgViewsPerVideo || 0).toLocaleString("tr-TR");
-    box.innerHTML = `
-      <div class="preview">
-        ${c.thumbnail ? `<img src="${c.thumbnail}" alt="Kanal" />` : ""}
-        <div style="flex:1;">
-          <strong>${escapeHtml(c.title)}</strong>
-          <div class="stats">
-            <span>Abone: <b>${subs}</b></span>
-            <span>İzlenme: <b>${views}</b></span>
-            <span>Video: <b>${vids}</b></span>
-            <span>Ort/Video: <b>${avg}</b></span>
-          </div>
-          <div class="row" style="margin-top:8px;">
-            <button onclick="fillFromYT()">Deftere Aktar</button>
-          </div>
-        </div>
-      </div>`;
-  } catch (e) {
-    out.textContent = e.message;
-  }
+    const v = document.getElementById("ytHandle").value.trim();
+    if (!v) return;
+    const d = await req(`${base()}/api/youtube/channel?q=${encodeURIComponent(v)}`);
+    if (!d?.channel) return (box.innerHTML = `<div class="preview"><div class="sub">${d?.error || "Bulunamadı"}</div></div>`);
+    const c = d.channel; lastYT = c;
+    box.innerHTML = `<div class="preview">${c.thumbnail ? `<img src="${c.thumbnail}" />` : ""}<div><strong>${esc(c.title)}</strong><div class="stats"><span>Abone: <b>${c.hiddenSubscribers ? "Gizli" : Number(c.subscribers||0).toLocaleString("tr-TR")}</b></span><span>İzlenme: <b>${Number(c.views||0).toLocaleString("tr-TR")}</b></span><span>Ort/Video: <b>${Number(c.avgViewsPerVideo||0).toLocaleString("tr-TR")}</b></span></div><button style="margin-top:8px" onclick="fillYT()">Deftere Aktar</button></div></div>`;
+  } catch (e) { out.textContent = e.message; }
 }
-
 async function fetchSpotify() {
-  const box = document.getElementById("spPreview");
-  box.innerHTML = "";
-  lastSP = null;
+  const box = document.getElementById("spPreview"); box.innerHTML = ""; lastSP = null;
   try {
     const u = document.getElementById("spUrl").value.trim();
-    if (!u) return (out.textContent = "Spotify bağlantısı gir.");
-    const data = await safeFetch(`${getBase()}/api/spotify/oembed?url=${encodeURIComponent(u)}`);
-    if (!data?.track) {
-      box.innerHTML = `<div class="preview"><div class="sub">${data?.error || "Kayıt bulunamadı."}</div></div>`;
-      return;
-    }
-    const t = data.track;
-    lastSP = { ...t, url: u };
-    box.innerHTML = `
-      <div class="preview">
-        ${t.thumbnail ? `<img src="${t.thumbnail}" alt="Spotify" />` : ""}
-        <div style="flex:1;">
-          <strong>${escapeHtml(t.title)}</strong>
-          <div class="stats"><span>Kaynak: <b>${escapeHtml(t.provider)}</b></span></div>
-          <div class="row" style="margin-top:8px;">
-            <button onclick="fillFromSP()">Deftere Aktar</button>
-          </div>
-        </div>
-      </div>`;
-  } catch (e) {
-    out.textContent = e.message;
-  }
+    if (!u) return;
+    const d = await req(`${base()}/api/spotify/oembed?url=${encodeURIComponent(u)}`);
+    if (!d?.track) return (box.innerHTML = `<div class="preview"><div class="sub">${d?.error || "Bulunamadı"}</div></div>`);
+    const t = d.track; lastSP = { ...t, url: u };
+    box.innerHTML = `<div class="preview">${t.thumbnail ? `<img src="${t.thumbnail}" />` : ""}<div><strong>${esc(t.title)}</strong><div class="stats"><span>Kaynak: <b>${esc(t.provider)}</b></span></div><button style="margin-top:8px" onclick="fillSP()">Deftere Aktar</button></div></div>`;
+  } catch (e) { out.textContent = e.message; }
 }
-
-function fillFromYT() {
-  if (!lastYT) return;
-  document.getElementById("cName").value = lastYT.title;
-  document.getElementById("cPlatform").value = "YouTube";
-  document.getElementById("cNote").value = `Ort/Video: ${Number(lastYT.avgViewsPerVideo || 0).toLocaleString("tr-TR")}`;
-  document.getElementById("cName").focus();
-}
-
-function fillFromSP() {
-  if (!lastSP) return;
-  document.getElementById("cName").value = lastSP.title;
-  document.getElementById("cPlatform").value = "Spotify";
-  document.getElementById("cNote").value = lastSP.url;
-  document.getElementById("cName").focus();
-}
-
-function loadCampaigns() {
-  try {
-    const v2 = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (Array.isArray(v2)) return v2;
-    const v1 = JSON.parse(localStorage.getItem("bp_campaigns") || "[]");
-    return Array.isArray(v1) ? v1 : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveCampaigns(list) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  renderCampaigns();
-}
-
+function fillYT() { if (!lastYT) return; cName.value = lastYT.title; cPlatform.value = "YouTube"; cNote.value = `Ort/Video: ${lastYT.avgViewsPerVideo}`; }
+function fillSP() { if (!lastSP) return; cName.value = lastSP.title; cPlatform.value = "Spotify"; cNote.value = lastSP.url; }
+function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+function save(list) { localStorage.setItem(KEY, JSON.stringify(list)); renderCampaigns(); }
 function addCampaign() {
-  const name = document.getElementById("cName").value.trim();
-  if (!name) return (out.textContent = "Kampanya kaydı için şarkı, video veya kanal adı gir.");
-  const list = loadCampaigns();
-  list.unshift({
-    id: Date.now(),
-    date: new Date().toLocaleDateString("tr-TR"),
-    name,
-    platform: document.getElementById("cPlatform").value,
-    budget: Number(document.getElementById("cBudget").value || 0),
-    clicks: Number(document.getElementById("cClicks").value || 0),
-    note: document.getElementById("cNote").value.trim()
-  });
-  ["cName", "cBudget", "cClicks", "cNote"].forEach((id) => (document.getElementById(id).value = ""));
-  saveCampaigns(list);
+  const name = cName.value.trim(); if (!name) return;
+  const list = load();
+  list.unshift({ id: Date.now(), date: new Date().toLocaleDateString("tr-TR"), name, platform: cPlatform.value, budget: Number(cBudget.value||0), clicks: Number(cClicks.value||0), note: cNote.value.trim() });
+  cName.value = cBudget.value = cClicks.value = cNote.value = "";
+  save(list);
 }
-
-function deleteCampaign(id) {
-  saveCampaigns(loadCampaigns().filter((x) => x.id !== id));
-}
-
-function clearCampaigns() {
-  if (confirm("Tüm kampanya kayıtları silinsin mi?")) saveCampaigns([]);
-}
-
+function del(id) { save(load().filter(x => x.id !== id)); }
+function clearCampaigns() { if (confirm("Silinsin mi?")) save([]); }
 function renderCampaigns() {
-  const all = loadCampaigns();
-  const q = (document.getElementById("searchBox")?.value || "").trim().toLowerCase();
-  const pf = document.getElementById("filterPlatform")?.value || "ALL";
-
-  const list = all.filter((x) => {
-    const matchPlatform = pf === "ALL" || x.platform === pf;
-    const matchText = !q || `${x.name} ${x.note} ${x.platform}`.toLowerCase().includes(q);
-    return matchPlatform && matchText;
-  });
-
-  const totalBudget = all.reduce((s, x) => s + Number(x.budget || 0), 0);
-  const totalClicks = all.reduce((s, x) => s + Number(x.clicks || 0), 0);
-  const cpc = totalClicks > 0 ? (totalBudget / totalClicks).toFixed(2) + " TL" : "-";
-
-  document.getElementById("kpiCount").textContent = String(all.length);
-  document.getElementById("kpiBudget").textContent = totalBudget.toLocaleString("tr-TR") + " TL";
-  document.getElementById("kpiClicks").textContent = totalClicks.toLocaleString("tr-TR");
-  document.getElementById("kpiCpc").textContent = cpc;
-
-  const container = document.getElementById("campaignList");
-  if (!list.length) {
-    container.innerHTML = `<div class="sub">Gösterilecek kayıt yok.</div>`;
-    return;
-  }
-
-  container.innerHTML = `
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Tarih</th><th>Ad</th><th>Platform</th><th>Bütçe</th><th>Tıklama</th><th>CPC</th><th>Not</th><th></th>
-          </tr>
-        </thead>
-        <tbody>
-          ${list.map((x) => {
-            const itemCpc = x.clicks > 0 ? (x.budget / x.clicks).toFixed(2) + " TL" : "-";
-            return `
-              <tr>
-                <td>${escapeHtml(x.date)}</td>
-                <td><b>${escapeHtml(x.name)}</b></td>
-                <td><span class="pill">${escapeHtml(x.platform)}</span></td>
-                <td>${Number(x.budget || 0).toLocaleString("tr-TR")} TL</td>
-                <td>${Number(x.clicks || 0).toLocaleString("tr-TR")}</td>
-                <td>${itemCpc}</td>
-                <td>${escapeHtml(x.note || "-")}</td>
-                <td><button class="danger" onclick="deleteCampaign(${x.id})">Sil</button></td>
-              </tr>`;
-          }).join("")}
-        </tbody>
-      </table>
-    </div>`;
+  const all = load();
+  const q = (searchBox.value || "").trim().toLowerCase();
+  const pf = filterPlatform.value;
+  const list = all.filter(x => (pf === "ALL" || x.platform === pf) && (!q || `${x.name} ${x.note} ${x.platform}`.toLowerCase().includes(q)));
+  const tb = all.reduce((s,x)=>s+Number(x.budget||0),0);
+  const tc = all.reduce((s,x)=>s+Number(x.clicks||0),0);
+  kpiCount.textContent = all.length;
+  kpiBudget.textContent = tb.toLocaleString("tr-TR") + " TL";
+  kpiClicks.textContent = tc.toLocaleString("tr-TR");
+  kpiCpc.textContent = tc > 0 ? (tb/tc).toFixed(2) + " TL" : "-";
+  if (!list.length) return (campaignList.innerHTML = `<div class="sub" style="margin-top:10px;">Kayıt yok.</div>`);
+  campaignList.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Ad</th><th>Platform</th><th>Bütçe</th><th>Tıklama</th><th>CPC</th><th>Not</th><th></th></tr></thead><tbody>${list.map(x=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.platform)}</td><td>${Number(x.budget).toLocaleString("tr-TR")} TL</td><td>${Number(x.clicks).toLocaleString("tr-TR")}</td><td>${x.clicks>0?(x.budget/x.clicks).toFixed(2)+" TL":"-"}</td><td>${esc(x.note||"-")}</td><td><button class="danger" onclick="del(${x.id})">Sil</button></td></tr>`).join("")}</tbody></table></div>`;
 }
-
 function exportCSV() {
-  const list = loadCampaigns();
-  const rows = [
-    ["Tarih", "Ad", "Platform", "Butce_TL", "Tiklama", "Not"],
-    ...list.map((x) => [x.date, x.name, x.platform, x.budget, x.clicks, x.note || ""])
-  ];
-  const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-  downloadFile("boostpanel-kampanyalar.csv", "text/csv;charset=utf-8;", "\uFEFF" + csv);
+  const rows = [["Tarih","Ad","Platform","Butce_TL","Tiklama","Not"], ...load().map(x=>[x.date,x.name,x.platform,x.budget,x.clicks,x.note||""])];
+  dl("kampanyalar.csv", "text/csv;charset=utf-8;", "\uFEFF" + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n"));
 }
-
-function exportJSON() {
-  const data = JSON.stringify(loadCampaigns(), null, 2);
-  downloadFile("boostpanel-yedek.json", "application/json", data);
-}
-
-function importJSON(e) {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result || "[]"));
-      if (!Array.isArray(parsed)) throw new Error("Dizi bekleniyordu");
-      saveCampaigns(parsed);
-      out.textContent = `Yedek yüklendi (${parsed.length} kayıt).`;
-    } catch {
-      out.textContent = "Geçersiz JSON yedek dosyası.";
-    }
-  };
-  reader.readAsText(file);
-  e.target.value = "";
-}
-
-function downloadFile(name, type, content) {
-  const blob = new Blob([content], { type });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, (m) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[m]));
-}
-
+function exportJSON() { dl("yedek.json", "application/json", JSON.stringify(load(), null, 2)); }
+function dl(name, type, content) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content],{type})); a.download = name; a.click(); URL.revokeObjectURL(a.href); }
+function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 renderCampaigns();
-if (normalizeUrl(wInput.value).includes(".workers.dev")) checkHealth();
+if (norm(wInput.value).includes(".workers.dev")) checkHealth();
 </script>
 </body>
 </html>
