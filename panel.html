@@ -1,251 +1,116 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4'lü Organik Büyüme Paneli (YT • Spotify • IG • TikTok)</title>
-  <style>
-    :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --border: #262b36;
-      --text: #eef1f6;
-      --muted: #9aa4b2;
-      --accent: #3b82f6;
-      --green: #22c55e;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
-    .container { max-width: 980px; margin: 0 auto; }
-    header { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
-    h1 { font-size: 20px; margin: 0; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
-    }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-    .panel.active { display: block; }
-    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
-    input, textarea, select {
-      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px; font-size: 14px;
-    }
-    textarea { min-height: 85px; resize: vertical; }
-    .score-box {
-      margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .score { font-size: 22px; font-weight: 700; color: var(--green); }
-    .tips { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .btn {
-      margin-top: 12px; background: var(--accent); color: #fff; border: none;
-      padding: 9px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
-    .card-mini { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 13px; }
-    .card-mini strong { display: block; margin-bottom: 6px; color: var(--text); }
-    .list { margin-top: 14px; display: grid; gap: 8px; }
-    .item {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px;
-    }
-    .del { background: transparent; color: var(--red); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>BoostPanel | Yönetim</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#111;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900}
+.logo span{color:#ed343b}
+header a{color:#aaa;text-decoration:none;font-size:13px}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+h1{font-size:25px}
+.sub{color:#999;font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
+.card{background:#141414;border:1px solid #292929;border-radius:15px;padding:20px}
+.card h3{margin-top:0}
+.number{font-size:27px;font-weight:bold;color:#ef4444;margin:15px 0}
+.tag{font-size:12px;color:#aaa}
+.section{background:#141414;border:1px solid #292929;padding:22px;border-radius:15px;margin:18px 0}
+input{width:100%;padding:13px;background:#090909;border:1px solid #333;color:white;border-radius:9px;margin:8px 0 15px}
+button{padding:13px 18px;background:#e83239;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#b91c24}
+.secondary{background:#292929}
+a.action{display:inline-block;background:#252525;color:white;text-decoration:none;padding:12px;border-radius:8px;margin:5px 5px 5px 0;font-size:13px}
+.status{color:#aaa;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#666;font-size:12px;padding:30px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}header{padding:17px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Organik Büyüme Paneli (YouTube • Spotify • Instagram • TikTok)</h1>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('yt', this)">YouTube SEO</button>
-        <button class="tab-btn" onclick="openTab('ig', this)">Instagram Reels/SEO</button>
-        <button class="tab-btn" onclick="openTab('tt', this)">TikTok SEO & Kanca</button>
-        <button class="tab-btn" onclick="openTab('sp', this)">Spotify Pitch</button>
-        <button class="tab-btn" onclick="openTab('cta', this)">Yorum/Takipçi Tetikleyici</button>
-        <button class="tab-btn" onclick="openTab('ideas', this)">Fikirler</button>
-      </div>
-    </header>
+<header>
+ <div class="logo">BOOST<span>PANEL</span></div>
+ <a href="index.html">← Ana sayfa</a>
+</header>
 
-    <!-- YouTube -->
-    <section id="yt" class="panel active">
-      <label>Video Başlığı (Hedef: 45-65 karakter)</label>
-      <input id="ytTitle" placeholder="Örn: 5 Dakikada Evde Hızlı Tarif!" oninput="analyzeYT()" />
-      <label>Açıklama (İlk 2 satırda anahtar kelime geçir)</label>
-      <textarea id="ytDesc" placeholder="Videonun konusunu ve izleyicinin ne kazanacağını yaz..." oninput="analyzeYT()"></textarea>
-      <label>Etiketler (virgülle ayır)</label>
-      <input id="ytTags" placeholder="örnek, youtube, hızlı tarif, pratik" oninput="analyzeYT()" />
-      <div class="score-box">
-        <span>YouTube Organik Skor</span>
-        <span id="ytScore" class="score">0/100</span>
-      </div>
-      <ul id="ytTips" class="tips"></ul>
-    </section>
+<main>
+<h1>Kontrol Paneli</h1>
+<p class="sub">Hesaplarını yönet, performansını izle ve büyüme fırsatlarını keşfet.</p>
 
-    <!-- Instagram -->
-    <section id="ig" class="panel">
-      <label>Reels / Gönderi Açıklaması (Arama cümlesi gibi yaz)</label>
-      <textarea id="igCap" placeholder="Örn: Yeni başlayanlar için en iyi telefonla video çekme ayarı..." oninput="analyzeIG()"></textarea>
-      <label>Görsel Alt Metni (Alt Text - Keşfet ve Google aramaları için)</label>
-      <input id="igAlt" placeholder="Örn: Telefon kamerası ile düşük ışıkta net video çekimi" oninput="analyzeIG()" />
-      <label>Hashtagler (2026 kuralı: 3-5 adet nokta atışı)</label>
-      <input id="igTags" placeholder="#videoçekimi #içeriküretici #reelsipuçları" oninput="analyzeIG()" />
-      <div class="score-box">
-        <span>Instagram Organik Skor</span>
-        <span id="igScore" class="score">0/100</span>
-      </div>
-      <ul id="igTips" class="tips"></ul>
-    </section>
+<div class="grid">
+ <div class="card">
+  <h3>▶️ YouTube</h3>
+  <div class="number">—</div>
+  <div class="tag">Canlı abone ve izlenme verisi henüz bağlanmadı.</div>
+  <br>
+  <a class="action" href="https://studio.youtube.com/" target="_blank">YouTube Studio</a>
+ </div>
+ <div class="card">
+  <h3>♫ Spotify</h3>
+  <div class="number">—</div>
+  <div class="tag">Canlı dinlenme ve takipçi verisi henüz bağlanmadı.</div>
+  <br>
+  <a class="action" href="https://artists.spotify.com/" target="_blank">Spotify for Artists</a>
+ </div>
+</div>
 
-    <!-- TikTok -->
-    <section id="tt" class="panel">
-      <label>İlk 3 Saniye Ekrana Yazılacak Metin (TikTok OCR okur)</label>
-      <input id="ttScreen" placeholder="Örn: İzlenmeleri 2x yapan 1 ayar" oninput="analyzeTT()" />
-      <label>Açıklama (Anahtar kelimeyi ilk cümlede kullan)</label>
-      <textarea id="ttCap" placeholder="İzleyicinin TikTok aramasına yazacağı soruyu cevapla..." oninput="analyzeTT()"></textarea>
-      <label>Hashtagler (Maksimum 3-5 adet: 1 niş, 1 orta, 1 genel)</label>
-      <input id="ttTags" placeholder="#tiktokipuçları #sosyalmedya #keşfet" oninput="analyzeTT()" />
-      <div class="score-box">
-        <span>TikTok Arama & Keşfet Skoru</span>
-        <span id="ttScore" class="score">0/100</span>
-      </div>
-      <ul id="ttTips" class="tips"></ul>
-    </section>
+<div class="section">
+<h3>Hesap bağlantıları</h3>
+<p class="sub">Kendi kanal ve sanatçı profilinin bağlantılarını kaydet.</p>
 
-    <!-- Spotify -->
-    <section id="sp" class="panel">
-      <label>Şarkı / Podcast Adı</label>
-      <input id="spTitle" placeholder="Örn: Gece Yarısı" oninput="buildPitch()" />
-      <label>Tür / Ruh Hali (Mood)</label>
-      <input id="spMood" placeholder="Örn: Lo-fi, Türkçe Rap, Akustik, Chill" oninput="buildPitch()" />
-      <label>Dinleyiciye Tek Cümlelik Kanca</label>
-      <input id="spHook" placeholder="Örn: Gece araba sürerken dinlenecek sakin bir parça." oninput="buildPitch()" />
-      <label>Küratör / Playlist İçin Hazır Pitch Metni</label>
-      <textarea id="spOutput" readonly></textarea>
-      <button class="btn" onclick="copyText('spOutput')">Metni Kopyala</button>
-    </section>
+<label>YouTube kanal bağlantısı</label>
+<input id="youtube" type="url" placeholder="https://youtube.com/@kanalın">
 
-    <!-- Yorum & Takipçi Tetikleyici -->
-    <section id="cta" class="panel">
-      <label>Konunu Yaz (Gerçek yorum ve takipçi çekecek hazır cümleler üretir)</label>
-      <input id="ctaTopic" placeholder="Örn: kahve demleme, oyun taktikleri, şarkı önerisi" oninput="buildCTA()" />
-      <div class="grid" id="ctaGrid"></div>
-    </section>
+<label>Spotify sanatçı bağlantısı</label>
+<input id="spotify" type="url" placeholder="https://open.spotify.com/artist/...">
 
-    <!-- Fikirler -->
-    <section id="ideas" class="panel">
-      <label>Yeni Video / Reels / Şarkı Fikri Ekle</label>
-      <input id="ideaInput" placeholder="Örn: İlk 3 saniyede soru soran Reels serisi" />
-      <button class="btn" onclick="addIdea()">Kaydet</button>
-      <div id="ideaList" class="list"></div>
-    </section>
-  </div>
+<button onclick="saveAccounts()">Bağlantıları Kaydet</button>
+<p class="status" id="status">Henüz bağlantı kaydedilmedi.</p>
+</div>
 
-  <script>
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
+<div class="section">
+<h3>Organik büyüme araçları</h3>
+<p class="sub">Gerçek dinleyici ve izleyicilere ulaşmak için içeriklerini tanıt.</p>
+<a class="action" href="https://support.google.com/youtube/" target="_blank">YouTube Rehberi</a>
+<a class="action" href="https://artists.spotify.com/" target="_blank">Spotify Sanatçı Araçları</a>
+<a class="action" href="https://ads.google.com/" target="_blank">YouTube Reklamları</a>
+</div>
 
-    function copyText(elId) {
-      const el = document.getElementById(elId);
-      navigator.clipboard.writeText(el.value || el.textContent);
-    }
+<div class="section">
+<h3>Üyelik sistemi</h3>
+<p class="sub">Ücretli üyelik ve ödeme sistemi henüz etkinleştirilmedi. Yönetici kurulumu sonrasında paketler açılabilir.</p>
+</div>
 
-    function analyzeYT() {
-      const t = document.getElementById('ytTitle').value.trim();
-      const d = document.getElementById('ytDesc').value.trim();
-      const tags = document.getElementById('ytTags').value.split(',').map(x => x.trim()).filter(Boolean);
-      let score = 0; const tips = [];
-      if (t.length >= 45 && t.length <= 65) score += 35;
-      else if (t.length > 0) { score += 15; tips.push('Başlığı 45-65 karakter arasında tutmak tıklanma oranını artırır.'); }
-      else tips.push('Bir video başlığı yaz.');
-      if (/[?!0-9]/.test(t)) score += 15; else tips.push('Başlığa soru işareti, ünlem veya sayı eklemek ilgiyi artırır.');
-      if (d.length >= 120) score += 25; else if (d.length > 0) { score += 10; tips.push('Açıklamayı en az 120 karakter yap.'); }
-      if (tags.length >= 5) score += 25; else if (tags.length > 0) { score += 10; tips.push('En az 5 alakalı etiket gir.'); }
-      document.getElementById('ytScore').textContent = score + '/100';
-      document.getElementById('ytTips').innerHTML = tips.map(x => '<li>' + x + '</li>').join('');
-    }
+</main>
+<footer>BOOSTPANEL © 2026 | Sosyal Medya Yönetimi</footer>
 
-    function analyzeIG() {
-      const cap = document.getElementById('igCap').value.trim();
-      const alt = document.getElementById('igAlt').value.trim();
-      const tags = document.getElementById('igTags').value.trim().split(/\s+/).filter(x => x.startsWith('#'));
-      let score = 0; const tips = [];
-      if (cap.length >= 60) score += 35; else tips.push('Açıklamayı en az 60 karakter yap ve arama cümlesi gibi kur.');
-      if (alt.length >= 20) score += 35; else tips.push('Alt metin (Alt Text) eklemek aramalarda üstte çıkmanı sağlar.');
-      if (tags.length >= 3 && tags.length <= 5) score += 30;
-      else tips.push('2026 için 3-5 arası alakalı hashtag kullan (fazlası erişimi düşürebilir).');
-      document.getElementById('igScore').textContent = score + '/100';
-      document.getElementById('igTips').innerHTML = tips.map(x => '<li>' + x + '</li>').join('');
-    }
+<script>
+function saveAccounts(){
+ const yt=document.getElementById('youtube').value.trim();
+ const sp=document.getElementById('spotify').value.trim();
 
-    function analyzeTT() {
-      const scr = document.getElementById('ttScreen').value.trim();
-      const cap = document.getElementById('ttCap').value.trim();
-      const tags = document.getElementById('ttTags').value.trim().split(/\s+/).filter(x => x.startsWith('#'));
-      let score = 0; const tips = [];
-      if (scr.length >= 10) score += 35; else tips.push('İlk 3 saniyede ekrana anahtar kelimeyi içeren kısa bir yazı ekle.');
-      if (cap.length >= 40) score += 35; else tips.push('Açıklamada kullanıcıların aratacağı soruya doğrudan cevap ver.');
-      if (tags.length >= 3 && tags.length <= 5) score += 30; else tips.push('TikTok için 3-5 hedefli hashtag kullan.');
-      document.getElementById('ttScore').textContent = score + '/100';
-      document.getElementById('ttTips').innerHTML = tips.map(x => '<li>' + x + '</li>').join('');
-    }
+ if(yt && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(yt)){
+  alert('Geçerli bir YouTube bağlantısı gir.');
+  return;
+ }
+ if(sp && !/^https:\/\/(open\.)?spotify\.com\//i.test(sp)){
+  alert('Geçerli bir Spotify bağlantısı gir.');
+  return;
+ }
 
-    function buildPitch() {
-      const title = document.getElementById('spTitle').value.trim() || '[Şarkı Adı]';
-      const mood = document.getElementById('spMood').value.trim() || '[Tür/Mood]';
-      const hook = document.getElementById('spHook').value.trim() || '[Kısa açıklama]';
-      document.getElementById('spOutput').value =
-        `Merhaba! Yeni parçam "${title}" yayında. Tarz olarak ${mood} kategorisinde yer alıyor. ${hook} Çalma listenize uygun olduğunu düşünüyorsanız eklemeniz beni çok mutlu eder. Şimdiden teşekkürler!`;
-    }
-
-    function buildCTA() {
-      const topic = document.getElementById('ctaTopic').value.trim() || 'bu konu';
-      const items = [
-        { t: 'Yorum Çekme (Soru)', c: `Sence ${topic} konusunda en büyük hata ne? Yorumlara yaz, konuşalım.` },
-        { t: 'Kaydetme / İzlenme', c: `${topic} ile uğraşırken tekrar lazım olacak, videoyu şimdi kaydet.` },
-        { t: 'Takipçi Dönüşümü', c: `Her gün ${topic} için kısa ve net tüyolar paylaşıyorum, kaçırmamak için takip et.` },
-        { t: 'Sabit Yorum Kancası', c: `Aklına takılan ${topic} sorusunu buraya bırak, bir sonraki videoda cevaplayayım!` }
-      ];
-      document.getElementById('ctaGrid').innerHTML = items.map(x =>
-        `<div class="card-mini"><strong>${x.t}</strong>${x.c}</div>`
-      ).join('');
-    }
-
-    function loadIdeas() {
-      const list = JSON.parse(localStorage.getItem('growth_ideas') || '[]');
-      document.getElementById('ideaList').innerHTML = list.map((item, i) => `
-        <div class="item">
-          <span>${item}</span>
-          <button class="del" onclick="delIdea(${i})">Sil</button>
-        </div>
-      `).join('');
-    }
-
-    function addIdea() {
-      const input = document.getElementById('ideaInput');
-      const val = input.value.trim();
-      if (!val) return;
-      const list = JSON.parse(localStorage.getItem('growth_ideas') || '[]');
-      list.unshift(val);
-      localStorage.setItem('growth_ideas', JSON.stringify(list));
-      input.value = '';
-      loadIdeas();
-    }
-
-    function delIdea(i) {
-      const list = JSON.parse(localStorage.getItem('growth_ideas') || '[]');
-      list.splice(i, 1);
-      localStorage.setItem('growth_ideas', JSON.stringify(list));
-      loadIdeas();
-    }
-
-    analyzeYT(); analyzeIG(); analyzeTT(); buildPitch(); buildCTA(); loadIdeas();
-  </script>
+ localStorage.setItem('boost_youtube',yt);
+ localStorage.setItem('boost_spotify',sp);
+ document.getElementById('status').textContent='Bağlantılar bu tarayıcıya kaydedildi.';
+}
+document.getElementById('youtube').value=localStorage.getItem('boost_youtube')||'';
+document.getElementById('spotify').value=localStorage.getItem('boost_spotify')||'';
+if(localStorage.getItem('boost_youtube')||localStorage.getItem('boost_spotify')){
+ document.getElementById('status').textContent='Kayıtlı bağlantılar yüklendi.';
+}
+</script>
 </body>
 </html>
